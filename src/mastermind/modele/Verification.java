@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Random;
 
 /**
- * Tests des jalons 1 à 3 (à lancer avec Run File).
+ * Tests des jalons 1 à 4 (à lancer avec Run File).
  */
 public class Verification {
 
@@ -12,6 +12,7 @@ public class Verification {
         jalon1();
         jalon2();
         jalon3();
+        jalon4();
     }
 
     static void jalon1() {
@@ -100,4 +101,35 @@ public class Verification {
                 + " / " + e.getResultat().getMalPlaces() + "  (attendu : RRRR / 2 / 0)");
     }
 
+    static void jalon4() {
+        System.out.println("=== Jalon 4 ===");
+        Partie p = new Partie(new Combinaison("RBRV"));
+        System.out.println("Secret public : " + p.getSecretRevele());
+        boolean r1 = p.proposer("XYZ");
+        System.out.println(r1 + " / " + p.getNombreEssais() + "  (attendu : false / 0)");
+        boolean r2 = p.proposer("b r r r");
+        Essai e = p.getEssai(0);
+        System.out.println(r2 + " / " + p.getNombreEssais() + " -> " + e.getProposition().getCode()
+                + " / " + e.getResultat().getBienPlaces() + " / " + e.getResultat().getMalPlaces()
+                + "  (attendu : true / 1 -> BRRR / 1 / 2)");
+
+        Partie g = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 9; i++) {
+            g.proposer("JJOO");
+        }
+        g.proposer("RBRV");
+        System.out.println(g.getEtat() + " / " + g.getNombreEssais() + " / " + g.getSecretRevele()
+                + "  (attendu : gagnee / 10 / RBRV)");
+        System.out.println(g.proposer("JJOO") + " / " + g.getNombreEssais()
+                + "  (attendu : false / 10)");
+
+        Partie d = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 10; i++) {
+            d.proposer("JJOO");
+        }
+        System.out.println(d.getEtat() + " / " + d.getNombreEssais() + " / " + d.getSecretRevele()
+                + " ; premier " + d.getEssai(0).getProposition().getCode()
+                + ", dernier " + d.getEssai(9).getProposition().getCode()
+                + "  (attendu : perdue / 10 / RBRV ; JJOO, JJOO)");
+    }
 }
