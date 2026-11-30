@@ -4,13 +4,14 @@ import java.util.Arrays;
 import java.util.Random;
 
 /**
- * Tests des jalons 1 à 2 (à lancer avec Run File).
+ * Tests des jalons 1 à 3 (à lancer avec Run File).
  */
 public class Verification {
 
     public static void main(String[] args) {
         jalon1();
         jalon2();
+        jalon3();
     }
 
     static void jalon1() {
@@ -86,5 +87,17 @@ public class Verification {
         System.out.println(chaine + " (attendu : (1,2) (0,0) (1,2))");
     }
 
+    static void jalon3() {
+        System.out.println("=== Jalon 3 ===");
+        Combinaison secret = new Combinaison("RBRV");
+        java.util.ArrayList<Essai> liste = new java.util.ArrayList<>();
+        for (String prop : new String[]{"JJOO", "RRRR", "BRRR"}) {
+            Combinaison c = new Combinaison(prop);
+            liste.add(new Essai(c, Evaluateur.evaluer(secret, c)));
+        }
+        Essai e = liste.get(1);
+        System.out.println(e.getProposition().getCode() + " / " + e.getResultat().getBienPlaces()
+                + " / " + e.getResultat().getMalPlaces() + "  (attendu : RRRR / 2 / 0)");
+    }
 
 }
