@@ -52,6 +52,9 @@ public class FenetreJeu extends javax.swing.JFrame {
             bouton.setBackground(PionGraphique.fond(code));
             bouton.setForeground(PionGraphique.encre(code));
             bouton.setOpaque(true);
+            bouton.setContentAreaFilled(true);
+            bouton.setBorderPainted(false);
+            
             bouton.addActionListener(e -> ajouter(code));
             boutonsCouleur[i] = bouton;
             zoneCouleurs.add(bouton);
